@@ -1,0 +1,35 @@
+import type { Metadata } from 'next'
+import { Inter, Poppins } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
+import './globals.css'
+
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter"
+})
+
+const poppins = Poppins({ 
+  weight: ["400", "500", "600", "700"], 
+  subsets: ["latin"],
+  variable: "--font-poppins"
+})
+
+export const metadata: Metadata = {
+  title: 'Career Launch - Empowering Canadian Students with Smart Academic Guidance',
+  description: 'Making learning accessible, affordable, and impactful for every student from coast to coast.',
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
+        {children}
+        <Analytics />
+      </body>
+    </html>
+  )
+}

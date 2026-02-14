@@ -1,0 +1,129 @@
+import { Star } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
+
+export default function Gallery() {
+  const testimonials = [
+    {
+      name: "Sarah Johnson",
+      program: "Healthcare Administration",
+      image: "https://placehold.co/300x300?text=Professional+headshot+of+female+student+smiling+confident+business+attire",
+      quote: "Career Launch helped me find the perfect program and supported me through every step. Now I'm working in my dream career!",
+      rating: 5
+    },
+    {
+      name: "Michael Chen",
+      program: "Software Engineering",
+      image: "https://placehold.co/300x300?text=Professional+headshot+of+male+student+confident+smile+casual+professional+wear",
+      quote: "The guidance I received was invaluable. The team truly cares about student success and goes above and beyond.",
+      rating: 5
+    },
+    {
+      name: "Emily Rodriguez",
+      program: "Business Management",
+      image: "https://placehold.co/300x300?text=Professional+headshot+of+female+graduate+happy+expression+professional+outfit",
+      quote: "From application to graduation, Career Launch was there. The financial aid guidance alone saved me thousands!",
+      rating: 5
+    }
+  ]
+
+  const galleryImages = [
+    {
+      src: "https://placehold.co/600x400?text=Modern+campus+building+with+students+walking+between+classes+sunny+day",
+      alt: "Modern campus building with students walking between classes on a sunny day"
+    },
+    {
+      src: "https://placehold.co/600x400?text=Science+laboratory+with+students+conducting+experiments+using+modern+equipment",
+      alt: "Science laboratory with students conducting experiments using modern equipment"
+    },
+    {
+      src: "https://placehold.co/600x400?text=Group+study+session+in+modern+library+with+collaborative+learning+space",
+      alt: "Group study session in modern library with collaborative learning space"
+    },
+    {
+      src: "https://placehold.co/600x400?text=Computer+lab+with+students+working+on+programming+projects+and+technology",
+      alt: "Computer lab with students working on programming projects and technology"
+    },
+    {
+      src: "https://placehold.co/600x400?text=Lecture+hall+with+professor+teaching+engaged+students+taking+notes",
+      alt: "Lecture hall with professor teaching engaged students taking notes"
+    },
+    {
+      src: "https://placehold.co/600x400?text=Student+lounge+area+with+comfortable+seating+and+social+interaction+spaces",
+      alt: "Student lounge area with comfortable seating and social interaction spaces"
+    }
+  ]
+
+  return (
+    <>
+      {/* Testimonials Section */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <p className="text-red-600 font-semibold mb-2">Student Success Stories</p>
+            <h2 className="text-4xl font-bold text-black mb-4">What Our Students Say</h2>
+            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+              Real stories from real students who transformed their futures with Career Launch
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map((testimonial, index) => (
+              <Card key={index} className="hover:shadow-xl transition-all">
+                <CardContent className="p-8">
+                  <div className="flex items-center gap-4 mb-6">
+                    <img 
+                      src={testimonial.image}
+                      alt={`${testimonial.name} testimonial photo`}
+                      className="w-16 h-16 rounded-full object-cover"
+                    />
+                    <div>
+                      <h4 className="font-bold text-black">{testimonial.name}</h4>
+                      <p className="text-sm text-gray-600">{testimonial.program}</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+
+                  <p className="text-gray-700 leading-relaxed italic">"{testimonial.quote}"</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Campus Gallery */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <p className="text-red-600 font-semibold mb-2">Our Learning Environment</p>
+            <h2 className="text-4xl font-bold text-black mb-4">Campus Life & Facilities</h2>
+            <p className="text-gray-600 text-lg max-w-3xl mx-auto">
+              Explore our state-of-the-art facilities and vibrant campus community
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {galleryImages.map((image, index) => (
+              <div 
+                key={index} 
+                className="relative h-64 rounded-xl overflow-hidden group cursor-pointer"
+              >
+                <img 
+                  src={image.src}
+                  alt={image.alt}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

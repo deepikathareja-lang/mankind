@@ -1,0 +1,52 @@
+import { Users, Award, TrendingUp, BookOpen } from "lucide-react"
+
+export default function Stats() {
+  const stats = [
+    {
+      icon: Users,
+      value: "1200+",
+      label: "Active Students",
+      color: "text-red-600"
+    },
+    {
+      icon: Award,
+      value: "4.6",
+      label: "User Community Rating",
+      color: "text-black"
+    },
+    {
+      icon: TrendingUp,
+      value: "95%",
+      label: "Success Rate",
+      color: "text-red-600"
+    },
+    {
+      icon: BookOpen,
+      value: "50+",
+      label: "Courses Available",
+      color: "text-black"
+    }
+  ]
+
+  return (
+    <section className="py-16 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          {stats.map((stat, index) => (
+            <div key={index} className="text-center space-y-4">
+              <div className="flex justify-center">
+                <div className="bg-gray-100 p-4 rounded-2xl">
+                  <stat.icon className={`h-8 w-8 ${stat.color}`} />
+                </div>
+              </div>
+              <div>
+                <h3 className="text-4xl font-bold text-black mb-2">{stat.value}</h3>
+                <p className="text-gray-600 font-medium">{stat.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

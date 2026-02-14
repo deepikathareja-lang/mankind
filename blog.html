@@ -1,0 +1,73 @@
+import { Card, CardContent } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Calendar, ArrowRight } from "lucide-react"
+
+export default function Blog() {
+  const posts = [
+    {
+      title: "Empowering Education Across Ontario: How Career Launch Helps",
+      excerpt: "In today's competitive world, education is more than just acquiring knowledge—it's about building the foundation for a successful career.",
+      date: "March 15, 2024",
+      category: "Education",
+      image: "https://placehold.co/400x300?text=Students+celebrating+graduation+success+with+caps+and+gowns+in+university+campus"
+    },
+    {
+      title: "How to Choose the Right Study Path for Your Future",
+      excerpt: "Selecting the appropriate study path is crucial to shaping your future career and personal growth in meaningful ways.",
+      date: "March 12, 2024",
+      category: "Career Guidance",
+      image: "https://placehold.co/400x300?text=Career+counselor+helping+student+with+educational+planning+and+program+selection"
+    },
+    {
+      title: "Top 5 Study & Lifestyle Habits for Student Success",
+      excerpt: "Success in education goes beyond intelligence—it's about cultivating habits that support learning, growth, and well-being.",
+      date: "March 10, 2024",
+      category: "Student Life",
+      image: "https://placehold.co/400x300?text=Students+studying+in+library+with+books+and+laptops+focused+learning+environment"
+    }
+  ]
+
+  return (
+    <section id="blog" className="py-20 bg-white">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-12">
+          <p className="text-red-600 font-semibold mb-2">Stories That Matter</p>
+          <h2 className="text-4xl font-bold text-black mb-4">What's Happening at Career Launch</h2>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post, index) => (
+            <Card key={index} className="hover:shadow-xl transition-all hover:-translate-y-2">
+              <CardContent className="p-0">
+                <div className="relative h-48 bg-gray-200">
+                  <img 
+                    src={post.image}
+                    alt={`Blog post about ${post.title.toLowerCase()}`}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="bg-red-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      {post.category}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 text-sm text-gray-500 mb-3">
+                    <Calendar className="h-4 w-4" />
+                    <span>{post.date}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-black mb-3 line-clamp-2">{post.title}</h3>
+                  <p className="text-gray-600 mb-4 line-clamp-3">{post.excerpt}</p>
+                  <Button variant="ghost" className="text-red-600 hover:text-red-700 hover:bg-red-50 p-0">
+                    Read More
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
